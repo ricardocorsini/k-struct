@@ -6,7 +6,7 @@
 
 | Camada            | Responsabilidade                                                    | Local                        |
 | ----------------- | ------------------------------------------------------------------- | ---------------------------- |
-| Domínio           | Formato v32, migração v1 a v31, geometria, validação e histórico    | `src/domain`                 |
+| Domínio           | Formato v33, migração v1 a v32, geometria, validação e histórico    | `src/domain`                 |
 | Adaptador         | Discretização, IDs, unidades e sinais, leitura da saída             | `src/solver/oofem.ts`        |
 | Combinações       | Superposição de deslocamentos, reações e esforços estáticos         | `src/solver/combinations.ts` |
 | Envelopes         | Extremos por estação ou nó, combinação e componentes simultâneas    | `src/solver/envelopes.ts`    |
@@ -19,7 +19,7 @@ React/TypeScript/Vite/Three.js no frontend. Tauri 2/Rust no desktop, seguindo os
 
 ## Modelo próprio
 
-O esquema v27 contém o modo do projeto, referências de eixos X/Y e pavimentos Z, coordenadas XYZ, materiais, seções, nós, barras, lajes, diafragmas, padrões de carga, casos de análise, combinações e envelopes de resultados. O modo `planar` usa Y = 0 e UX/UZ/RY. As barras do modo `spatial` usam UX/UY/UZ/RX/RY/RZ. A leitura de v1 insere as referências iniciais, mantém o modo plano e preenche os novos componentes de apoio e carga com valores livres e nulos. A leitura de v1 e v2 inicia a lista de combinações vazia. Projetos v1 a v3 começam com a lista de envelopes vazia. A migração de v1 a v4 inicia a lista de lajes e as pressões de cada padrão vazias. A abertura dos dois formatos experimentais v5 preserva a formulação original. O formato com cota Z e pressões QDKT associa o painel ao pavimento correspondente ou cria uma referência na cota importada.
+O modelo atual contém o modo do projeto, referências de eixos X/Y e pavimentos Z, coordenadas XYZ, materiais, seções, nós, barras, lajes, diafragmas, padrões de carga, casos de análise, combinações, envelopes de resultados e o registro de espectros. O modo `planar` usa Y = 0 e UX/UZ/RY. As barras do modo `spatial` usam UX/UY/UZ/RX/RY/RZ. A leitura de v1 insere as referências iniciais, mantém o modo plano e preenche os novos componentes de apoio e carga com valores livres e nulos. A leitura de v1 e v2 inicia a lista de combinações vazia. Projetos v1 a v3 começam com a lista de envelopes vazia. A migração de v1 a v4 inicia a lista de lajes e as pressões de cada padrão vazias. A abertura dos dois formatos experimentais v5 preserva a formulação original. O formato com cota Z e pressões QDKT associa o painel ao pavimento correspondente ou cria uma referência na cota importada.
 
 Cada vista de lançamento usa um plano ortogonal em uma posição de referência. A captura é medida em pixels de tela na seguinte ordem de prioridade: nós do plano ativo (12 px), ponto médio e pé da perpendicular sobre barras inteiramente contidas no plano ativo (12 px, vencendo a menor distância em tela), guias de eixos e pavimentos no modo espacial (10 px por eixo) e, por fim, a malha de 0,50 m. O modo Orto e sua inversão temporária por `Shift` são preservados na captura de barra. A entrada por coordenadas relativas (`ΔU`/`ΔV` no plano ativo, preservando a cota normal) aplica exatamente o par informado, aceitando vírgula e ponto. Os nós têm coordenadas independentes das referências. Copiar geometria aplica uma translação aos selecionados e reutiliza nós coincidentes no destino.
 
@@ -272,6 +272,10 @@ Os perfis lineares são gerados na exportação e compartilham a rotina de carga
 ## Cortes da estrutura
 
 O esquema v32 persiste em `sectionCuts` o ponto do plano, a normal, o semiespaço retido e o polo de redução, em coordenadas do projeto. A representação física independe dos números de elementos. A edição exclusiva dos cortes preserva a revisão dos resultados. Barras e superfícies são intersectadas novamente para cada geometria.
+
+O esquema v33 inclui `responseSpectra` no projeto. Cada registro conserva a ordenada de pseudoaceleração em g ou m/s², o amortecimento, o fator de escala, o valor de gravidade adotado e os pares (período em s, ordenada). A consulta interpola linearmente apenas entre pontos cadastrados, converte g para m/s² na apresentação e não extrapola fora do intervalo. A migração de v32 inicia a biblioteca vazia.
+
+**Integração das contribuições paralelas:** a base v32 também está sendo estendida pela PR #148 (issue #120), que adiciona `massSources` no esquema v33. Esta branch da issue #124 adiciona `responseSpectra` no mesmo número de esquema. Ao integrar as duas contribuições, conservar ambos os campos e suas migrações em uma única versão vigente; não substituir o campo do outro PR. Se uma delas já tiver sido integrada, ajustar a seguinte para a versão subsequente e migrar a versão combinada anterior.
 
 A consulta usa as estações do caso efetivamente resolvido e integra os tensores de membrana e flexão de cada elemento na sua própria base. A regra de Gauss de dois pontos integra ao longo de cada trecho, inclusive o braço das forças. O cortante transversal de Kirchhoff parte da divergência do tensor de momentos. Seu integral e seu primeiro momento no traço são equilibrados com as ações externas e as reações do OOFEM. Nas duas lajes, as ações de contato da viga entram no equilíbrio individual de cada painel. Nas cascas dobradas, o sistema de equilíbrio projeta o resíduo sobre as normais dos painéis e as conormais dos traços. Uma decomposição singular impede o total. O momento fletor em torno da linha do corte continua vindo da integração do tensor elementar.
 

@@ -830,10 +830,33 @@ const sectionCutSchema = z.strictObject({
   retained: z.enum(["negative", "positive"]),
   datum: panelPoint,
 });
-export const projectSchema = z.strictObject({
+const responseSpectrumPointSchema = z.strictObject({
+  period: finite.nonnegative(),
+  ordinate: finite.nonnegative(),
+});
+export const responseSpectrumSchema = z.strictObject({
+  id,
+  name: text,
+  source: text,
+  ordinateKind: z.literal("pseudo-acceleration"),
+  ordinateUnit: z.enum(["g", "m/s²"]),
+  dampingRatio: finite.positive().lt(1),
+  scaleFactor: finite.positive(),
+  gravity: finite.positive(),
+  points: z.array(responseSpectrumPointSchema).min(2).max(10000).refine(
+    (points) => points.every((point, index) => index === 0 || point.period > points[index - 1].period),
+    "Os períodos devem estar em ordem crescente e sem repetição.",
+  ),
+});
+const projectV32 = z.strictObject({
   ...projectV31.shape,
   schemaVersion: z.literal(32),
   sectionCuts: z.array(sectionCutSchema).max(100).optional(),
+});
+export const projectSchema = z.strictObject({
+  ...projectV32.shape,
+  schemaVersion: z.literal(33),
+  responseSpectra: z.array(responseSpectrumSchema).max(100),
 });
 export type SectionCut = z.infer<typeof sectionCutSchema>;
 export type LoadPanel = z.infer<typeof loadPanelSchema>;
@@ -867,6 +890,7 @@ export const defaultElasticProperties = {
   alpha: 0,
 } as const;
 export type Project = z.infer<typeof projectSchema>;
+export type ResponseSpectrum = Project["responseSpectra"][number];
 export type AnalysisCase = Project["analysisCases"][number];
 export type ResultCombination = Project["resultCombinations"][number];
 export type ResultEnvelope = Project["resultEnvelopes"][number];
@@ -933,7 +957,7 @@ function defaultGuides(): Project["guides"] {
 export function createProject(mode: Project["mode"] = "planar"): Project {
   return {
     format: "kstruct",
-    schemaVersion: 32,
+    schemaVersion: 33,
     meshConnections: [],
     selectionGroups: [],
     id: uid(),
@@ -975,6 +999,7 @@ export function createProject(mode: Project["mode"] = "planar"): Project {
     ],
     resultCombinations: [],
     resultEnvelopes: [],
+    responseSpectra: [],
     mesh: { segmentsPerMember: 8 },
   };
 }
@@ -1060,6 +1085,18 @@ export function parseProject(source: string): Project {
     value = JSON.parse(source);
   } catch {
     throw new Error("O arquivo não contém um JSON válido.");
+  }
+  // Current project factories are also used by migration fixtures that downgrade
+  // the version number. An empty new registry carries no information in an older schema.
+  if (
+    value && typeof value === "object" && "schemaVersion" in value &&
+    typeof value.schemaVersion === "number" && value.schemaVersion < 33 &&
+    "responseSpectra" in value && Array.isArray(value.responseSpectra) &&
+    value.responseSpectra.length === 0
+  ) {
+    const legacyValue = { ...value };
+    delete legacyValue.responseSpectra;
+    value = legacyValue;
   }
   // Preserve explicit object references when a legacy file already includes groups.
   let oldGroups: unknown = [];
@@ -1442,6 +1479,16 @@ export function parseProject(source: string): Project {
     const old = projectV31.safeParse(value);
     if (old.success) value = { ...old.data, schemaVersion: 32 };
   }
+  if (
+    value &&
+    typeof value === "object" &&
+    "schemaVersion" in value &&
+    value.schemaVersion === 32
+  ) {
+    const old = projectV32.safeParse(value);
+    if (old.success)
+      value = { ...old.data, schemaVersion: 33, responseSpectra: [] };
+  }
   const parsed = projectSchema.safeParse(value);
   if (!parsed.success) {
     const panelFactorIssue = parsed.error.issues.find(
@@ -1492,7 +1539,7 @@ export function parseProject(source: string): Project {
       );
     }
     throw new Error(
-      "Formato incompatível. Use um projeto KStruct da versão 1 à 32, com valores numéricos finitos.",
+      "Formato incompatível. Use um projeto KStruct da versão 1 à 33, com valores numéricos finitos.",
     );
   }
   normalizeSlabPressureVertices(parsed.data);
