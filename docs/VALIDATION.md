@@ -799,3 +799,17 @@ OOFEM 3.0, revisão `214b161`. Os ensaios em `tests/section-cuts.test.ts` usam a
 A consulta bloqueia o total em coincidências físicas, em decomposições indeterminadas ou com parcela elementar ausente. Os testes cobrem a reabertura do corte salvo, reavaliação da geometria, tolerância em arestas internas, ponto tangente e corte vazio. O teste de interface usa uma saída de viga capturada do OOFEM.
 
 A recuperação de cortante por equilíbrio do tensor fletor também pode ser consultada no [código do DKT do OOFEM 3.0](https://github.com/oofem/oofem/blob/214b161ed3acb471f2d0104b004c37fd73bafaa2/src/sm/Elements/Plates/dkt.C).
+
+## Fontes de massa (KS-53)
+
+Validação local em 29/11/2026: `npm run check` aprovou 282 testes e ignorou 161 dependentes do OOFEM; `npm run build` concluiu. A execução dedicada de `tests/e2e/mass-sources.spec.ts` concluiu com `2 passed` e código de saída 0 (duas fontes, salvar/reabrir e cancelamento). Foi necessário executar com acesso ao Chromium instalado no Windows, em porta isolada. O teste de materiais também passou isoladamente. A suíte geral anterior registrou falhas em 19 cenários existentes; a origem de todas essas falhas ainda não está determinada.
+
+- O exemplo numérico confere `ρ·A·L = 2.500·0,020·4 = 200 kg`, acrescenta 50 kg nodais e converte 981 N em 100 kg para `g = 9,81 m/s²`, totalizando 350 kg por direção translacional.
+- A massa de barras é distribuída por pavimento proporcionalmente ao comprimento em cada faixa de elevação; um teste compara a barra inteira e a mesma barra subdividida.
+- A massa de lajes usa a área física líquida e o nível associado. A massa de painéis espaciais usa a área do painel e a cota do centroide. Painéis de carga não possuem massa própria.
+- Componentes não convertidos aparecem como incompatibilidades. O inventário não muda padrões, casos nem resultados estáticos.
+- Execute `npm run check`, `npm run build` e, após mudanças de interface, `npm run test:e2e`. Registre os resultados do solver e os casos ignorados sem `OOFEM_BIN`.
+
+A suíte KS-53 também verifica fator fracionário, pavimentos sem massa, conversão da resultante de carga tributária (equivalente à carga distribuída às vigas), painel de carga sem contribuição própria, múltiplas fontes persistidas e preservação da revisão da análise estática ao editar apenas fontes.
+
+Ensaio OOFEM 3.0 executado em 29/11: a viga biapoiada de 6 m, sob −10 kN/m, manteve exatamente as mesmas reações e deslocamentos antes/depois do cadastro de uma fonte. A soma das reações verticais foi +60.000 N, conferida por equilíbrio. O ensaio condicional está em tests/massSources.test.ts; sua execução com OOFEM_BIN e a pasta lib do runtime no PATH aprovou os 8 testes da fonte de massa.
