@@ -830,10 +830,23 @@ const sectionCutSchema = z.strictObject({
   retained: z.enum(["negative", "positive"]),
   datum: panelPoint,
 });
-export const projectSchema = z.strictObject({
+const projectV32 = z.strictObject({
   ...projectV31.shape,
   schemaVersion: z.literal(32),
   sectionCuts: z.array(sectionCutSchema).max(100).optional(),
+});
+export const projectSchema = projectV32.extend({
+  schemaVersion: z.literal(33),
+  ifcOrigins: z
+    .array(
+      z.strictObject({
+        kind: z.enum(["project", "node", "member", "surfacePanel"]),
+        id,
+        globalId: z.string().regex(/^[0-3][0-9A-Za-z_$]{21}$/),
+      }),
+    )
+    .max(5000)
+    .optional(),
 });
 export type SectionCut = z.infer<typeof sectionCutSchema>;
 export type LoadPanel = z.infer<typeof loadPanelSchema>;
@@ -933,7 +946,7 @@ function defaultGuides(): Project["guides"] {
 export function createProject(mode: Project["mode"] = "planar"): Project {
   return {
     format: "kstruct",
-    schemaVersion: 32,
+    schemaVersion: 33,
     meshConnections: [],
     selectionGroups: [],
     id: uid(),
@@ -1441,6 +1454,15 @@ export function parseProject(source: string): Project {
   ) {
     const old = projectV31.safeParse(value);
     if (old.success) value = { ...old.data, schemaVersion: 32 };
+  }
+  if (
+    value &&
+    typeof value === "object" &&
+    "schemaVersion" in value &&
+    value.schemaVersion === 32
+  ) {
+    const old = projectV32.safeParse(value);
+    if (old.success) value = { ...old.data, schemaVersion: 33 };
   }
   const parsed = projectSchema.safeParse(value);
   if (!parsed.success) {

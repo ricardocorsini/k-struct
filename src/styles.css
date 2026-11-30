@@ -2908,3 +2908,18 @@ button.primary {
 .cut-preview .cut-trace { stroke-width: 4; }
 .cut-preview text { fill: currentColor; font-size: 12px; }
 @media(max-width: 650px) { .section-cuts-dialog .cut-layout { grid-template-columns: 1fr; } }
+
+/* Keep the IFC preview within the dialog on narrow windows. */
+.ifc-dialog { width: min(1120px, 96vw); max-height: 90vh; }
+.ifc-dialog .ifc-report { overflow: auto; max-height: 48vh; }
+.ifc-dialog td { overflow-wrap: anywhere; max-width: 440px; }
+.ifc-dialog footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+.ifc-dialog header, .ifc-dialog .dialog-toolbar { display: flex; align-items: center; gap: 12px; }
+.ifc-dialog header { justify-content: space-between; }
+.ifc-dialog .dialog-toolbar { flex-wrap: wrap; }
+.ifc-dialog table { table-layout: fixed; width: 100%; min-width: 1000px; border-collapse: collapse; }
+.ifc-dialog th, .ifc-dialog td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+.ifc-dialog th:nth-child(1) { width: 65px; }
+.ifc-dialog th:nth-child(2), .ifc-dialog th:nth-child(3) { width: 210px; }
+.ifc-dialog th:nth-child(4) { width: 95px; }
+.ifc-dialog td:nth-child(4) { white-space: nowrap; }

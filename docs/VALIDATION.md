@@ -1,5 +1,11 @@
 # Validação inicial
 
+## KS-74 · Intercâmbio IFC
+
+O [contrato IFC](IFC.md) documenta o subconjunto IFC 4.3 ADD2 e os exemplos originais. O leitor independente IfcOpenShell 0.9.0.post1 abriu os dois arquivos e validou atributos e regras EXPRESS sem erros. O exemplo em milímetros inclui posicionamento pai transladado e filho girado 90°: a barra mantém 4 m e termina em (100, 204, 0) m.
+
+Os seis testes de domínio cobrem quatro tipos de perfil, ida e volta, orientação, material, seção, espessura, reimportação sem duplicatas, persistência, unidade, referências inexistentes, geometria fora do subconjunto e ciclos. Os dois cenários de interface passaram em 30/11/2026, incluindo prévia, cancelamento, uma edição desfazível, salvar/reabrir, reimportar e exportar. A suíte completa passou em 443 testes com OOFEM 3.0 real, sem ignorados; TypeScript e build também passaram. A geometria IFC não transporta os vínculos e as ações necessários para reproduzir a análise: as perdas são identificadas no relatório antes da aplicação.
+
 Os testes do domínio e do parser são executados por `npm run check`. Os testes de integração numérica só são executados quando `OOFEM_BIN` está definido. A ausência do binário produz testes explicitamente ignorados.
 
 ## Benchmarks analíticos

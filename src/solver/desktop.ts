@@ -159,6 +159,18 @@ export async function openProject(): Promise<Project | null> {
   });
   return path ? parseProject(await readTextFile(path)) : null;
 }
+export async function readImportFile(
+  name: string,
+  extensions: string[],
+): Promise<string | null> {
+  const path = await open({
+    title: `Importar ${name}`,
+    multiple: false,
+    directory: false,
+    filters: [{ name, extensions }],
+  });
+  return path ? readTextFile(path) : null;
+}
 export async function chooseSolver(): Promise<string | null> {
   return await open({
     title: "Selecione o executável OOFEM",

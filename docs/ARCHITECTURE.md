@@ -1,5 +1,11 @@
 # Arquitetura
 
+## Intercâmbio IFC (KS-74)
+
+O esquema v33 acrescenta `ifcOrigins`, com IDs físicos e GlobalIds de origem; v32 migra sem alterar o modelo. `domain/ifcStep.ts` lê valores STEP com limites de tamanho/profundidade e verifica referências. `domain/ifc.ts` interpreta o subconjunto analítico IFC 4.3 ADD2, unidades, posicionamentos, conectividade, materiais e perfis. A inspeção constrói um candidato independente. O diálogo aplica esse candidato pelo histórico em uma transação; erros conservam o projeto anterior. O relatório identifica propriedades não transferidas. [Contrato, exemplos e validação independente](IFC.md).
+
+As PRs #148 e #150 também propõem v33. A integração da segunda e das seguintes deve preservar os campos já integrados e acrescentar a migração na próxima versão.
+
 ## Fluxo
 
 `Projeto editável → validação → malha de análise → entrada OOFEM → processo nativo → saída normalizada → tabelas e diagramas`

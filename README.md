@@ -59,6 +59,8 @@ A compilação dos pacotes prepara o OOFEM a partir do commit fixado da versão 
 
 ## Primeiro uso
 
+Para trocar geometria analítica por IFC 4.3 ADD2, use **Modelo → Intercâmbio IFC**. Confira o [subconjunto, as unidades e as propriedades preservadas](docs/IFC.md) antes de aplicar a prévia.
+
 Para explorar os envelopes de esforços, baixe o [projeto de exemplo do pórtico em L](examples/portico-em-l-envelopes.kstruct.json) e siga o [roteiro de análise e conferência](examples/README.md).
 
 1. Abra **Viga de referência**. Ela contém 6 m de vão, seção 15 × 20 cm, E = 200 GPa e carga de −10 kN/m em Z.

@@ -1,4 +1,5 @@
 import { SectionCutsDialog } from "./components/SectionCutsDialog";
+import { IfcDialog } from "./components/IfcDialog";
 import { LoadPanelDialog, newLoadPanel } from "./components/LoadPanelDialog";
 import {
   SurfacePanelDialog,
@@ -184,6 +185,7 @@ const initialPlanes = (levelId = ""): Record<PlanePanel, PlaneChoice> => ({
 const initial = () => {
   try {
     const cached =
+      localStorage.getItem("kstruct.draft.v33") ??
       localStorage.getItem("kstruct.draft.v32") ??
       localStorage.getItem("kstruct.draft.v31") ??
       localStorage.getItem("kstruct.draft.v30") ??
@@ -232,6 +234,7 @@ function sameAnalysisModel(a: Project, b: Project) {
 export default function App() {
   const { units } = useUnits();
   const [showCuts, setShowCuts] = useState(false);
+  const [showIfc, setShowIfc] = useState(false);
   const [showUnits, setShowUnits] = useState(false);
   const [history, dispatch] = useReducer(historyReducer, undefined, () => ({
     past: [],
@@ -605,7 +608,7 @@ export default function App() {
     dirty = serialized !== saved;
   useEffect(() => {
     try {
-      localStorage.setItem("kstruct.draft.v32", serialized);
+      localStorage.setItem("kstruct.draft.v33", serialized);
     } catch {
       setMessage(
         "Não foi possível guardar o rascunho automático. Salve o projeto em arquivo.",
@@ -1418,6 +1421,12 @@ Equilíbrio global verificado. ${outcome.result.panels ? "Consulte os deslocamen
       <div className="ribbon">
         {tab === "Modelo" && (
           <>
+            <div className="ribbon-group">
+              <button className="tool-button" onClick={() => setShowIfc(true)}>
+                <FolderOpen size={21} />
+                <span>Intercâmbio IFC</span>
+              </button>
+            </div>
             <div className="ribbon-group">
               <div className="ribbon-tools">
                 {(
@@ -2724,6 +2733,13 @@ Equilíbrio global verificado. ${outcome.result.panels ? "Consulte os deslocamen
             }
             setSettings(false);
           }}
+        />
+      )}
+      {showIfc && (
+        <IfcDialog
+          project={p}
+          close={() => setShowIfc(false)}
+          apply={(next) => edit((draft) => Object.assign(draft, next))}
         />
       )}
       {showCuts && (
