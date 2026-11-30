@@ -11,6 +11,7 @@ import {
 import {
   addPoint,
   createProject,
+  defaultEndConnection,
   free,
   nodalLoad,
   uniformLoad,
@@ -44,6 +45,39 @@ function fixture(mode: Project["mode"] = "spatial") {
   return { p, b, c };
 }
 describe("transformações de seleção", () => {
+  it("replica articulações e molas locais sem alterar o original ou outra cópia", () => {
+    const { p, b } = fixture();
+    b.connectionI = {
+      ...defaultEndConnection(),
+      ry: { kind: "free" },
+      rz: { kind: "free" },
+    };
+    b.connectionJ = {
+      ...defaultEndConnection(),
+      ry: { kind: "elastic", stiffness: 12345 },
+      rz: { kind: "free" },
+    };
+    const before = structuredClone(p);
+    const plan = planTransform(p, [member(b.id)], {
+      kind: "translate",
+      offset: { x: 0, y: 4, z: 0 },
+      copies: 2,
+    });
+    const copies = plan.maps.map(
+      (map) =>
+        plan.project.members.find((m) => m.id === map.members.get(b.id))!,
+    );
+    for (const copy of copies) {
+      expect(copy.connectionI).toEqual(b.connectionI);
+      expect(copy.connectionJ).toEqual(b.connectionJ);
+    }
+    copies[0].connectionI!.ry = { kind: "rigid" };
+    const spring = copies[0].connectionJ!.ry;
+    if (spring.kind === "elastic") spring.stiffness = 999;
+    expect(copies[1].connectionI).toEqual(b.connectionI);
+    expect(copies[1].connectionJ).toEqual(b.connectionJ);
+    expect(p).toEqual(before);
+  });
   it("gira cada réplica a partir do original, mantendo o nó comum e as extremidades", () => {
     const { p, b, c } = fixture(),
       old = structuredClone(p);

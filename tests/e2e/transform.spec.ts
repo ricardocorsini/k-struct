@@ -4,6 +4,7 @@ import { addMember } from "../../src/domain/editing";
 import {
   addPoint,
   createProject,
+  defaultEndConnection,
   nodalLoad,
   parseProject,
   serializeProject,
@@ -12,13 +13,11 @@ import {
 
 async function open(page: Page, p: Project) {
   await page.goto("/");
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "estrutura.kstruct.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(serializeProject(p)),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "estrutura.kstruct.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(serializeProject(p)),
+  });
   await expect(page.locator(".model-count")).toHaveText(
     `${p.nodes.length} nós · ${p.members.length} barras`,
   );
@@ -74,6 +73,8 @@ test("rotação mostra o conflito antes de copiar e soma cargas só após a esco
   const p = createProject("spatial"),
     bar = addMember(p, { x: 2, y: 0, z: 0 }, { x: 3, y: 0, z: 0 });
   const target = addPoint(p, { x: 0, y: 2, z: 0 });
+  bar.connectionI = { ...defaultEndConnection(), ry: { kind: "free" } };
+  bar.connectionJ = { ...defaultEndConnection(), rz: { kind: "free" } };
   p.loadPatterns[0].nodal = [
     { ...nodalLoad(bar.start), fx: 20 },
     { ...nodalLoad(target.id), fy: 5 },
@@ -97,6 +98,8 @@ test("rotação mostra o conflito antes de copiar e soma cargas só após a esco
   const copied = await saved(page);
   expect(copied.nodes).toHaveLength(4);
   expect(copied.members).toHaveLength(2);
+  expect(copied.members[1].connectionI).toEqual(bar.connectionI);
+  expect(copied.members[1].connectionJ).toEqual(bar.connectionJ);
   expect(copied.members[1].start).toBe(target.id);
   expect(copied.nodes[3].y).toBeCloseTo(3);
   expect(

@@ -778,6 +778,49 @@ Um ensaio separado engasta diretamente as quatro extremidades do perímetro. Par
 
 O teste confronta esses esforços com a saída do OOFEM para 2, 8 e 16 subdivisões por barra, com tolerâncias de 1 N e 1 N·m. Confira também o caso de dois painéis vizinhos, no qual a viga comum recebe 40 kN, e a combinação de ações globais em X e Z com carga manual e fator negativo. Execute `OOFEM_BIN=/caminho/para/oofem npm test -- tests/tributary-loads.test.ts`. O teste de interface em `tests/e2e/slab.spec.ts` percorre o lançamento, a prévia por viga, o histórico, a reabertura, a exportação e a análise.
 
+## KS-52 · galpão didático com treliças e painel de carga
+
+Projeto reconstruível: [`galpao-trelica-12x8.kstruct.json`](../examples/galpao-trelica-12x8.kstruct.json). O roteiro de criação desde **Novo pórtico espacial**, com coordenadas, barras, ligações articuladas, conexões da malha, contraventamentos e carga, está em [`examples/README.md`](../examples/README.md#galpão-didático-com-três-pórticos-e-treliças).
+
+O modelo tem três pórticos transversais de 12 m nos eixos Y = 0, 4 e 8 m, cobertura horizontal na cota Z = 6 m e dois painéis coplanares de 12 × 4 m. O padrão G aplica −1.000 N/m² na direção global Z nos dois painéis e mantém peso próprio desativado. O teste de exemplo reabre o JSON pelo schema vigente, verifica `analysisErrors`, `loadPanelErrors`, as 11 conexões internas, as liberações Ry/Rz com Rx rígido que evitam giro torsional livre e a exportação do caso estático. Com `OOFEM_BIN` configurado, também resolve o exemplo no OOFEM e confere flecha, diagrama e equilíbrio.
+
+### Conferência independente por equilíbrio
+
+| Parcela | Área tributária | Ação vertical |
+| --- | ---: | ---: |
+| PC1 · entre A e B | 48 m² | −48 kN |
+| PC2 · entre B e C | 48 m² | −48 kN |
+| Total em planta | 96 m² | −96 kN |
+
+Para cada painel bidirecional 12 × 4 m, a regra de influência da KS-47 atribui 20 m² a cada borda de 12 m e 4 m² a cada borda de 4 m. Assim, as três vigas transversais recebem 20, 40 e 20 kN para baixo. Cada beiral longitudinal recebe 8 kN para baixo somando os dois painéis. A soma volta a −96 kN. Em relação à origem, a resultante atua em (6, 4, 6) m; seu momento é (−384, +576, 0) kN·m. Portanto, sem peso próprio ou outras ações, o equilíbrio global exige soma de reações verticais +96 kN e os momentos opostos. Esses números vêm de área, distribuição geométrica e equilíbrio estático; ainda não são valores extraídos da execução do OOFEM.
+
+### Resultado da análise numérica
+
+O arquivo foi reaberto pelo parser e exportado para o OOFEM 3.0 real. No Windows, o executável precisa encontrar `oofem.dll` no diretório `lib` irmão de `bin`; a validação foi executada com esse diretório no `PATH`. O teste condicional `tests/hangar-example.test.ts` repete a análise quando `OOFEM_BIN` está definido.
+
+| Conferência OOFEM | Resultado | Unidade exibida no KStruct |
+| --- | ---: | --- |
+| Nó superior central `F2T2` · UZ | −0,558215 | mm |
+| Banzo físico `F2BC` · x/L = 0,5 · My | −9,0406 | kN·m |
+| Soma das reações verticais ΣRz | +96,000 | kN |
+
+O equilíbrio independente exige +96 kN de reação vertical. O resultado do solver fecha em +96.000 N. A flecha e o momento acima são saídas efetivamente parseadas do OOFEM, não estimativas analíticas.
+
+Em 29/11/2026, a execução limpa no Windows com o pacote oficial 0.3.0 da revisão `bcbe84c` percorreu o lançamento do pórtico A desde o vazio: eixos, pavimentos, material, duas seções, 12 nós, 14 barras, 11 barras articuladas, duas bases engastadas e três conexões internas. A replicação produziu 36 nós, 42 barras, seis apoios e nove conexões internas, mas preservou as articulações apenas nas 11 barras originais. Os membros copiados não continham `connectionI`/`connectionJ`. Esse defeito foi reproduzido primeiro por um teste que falhou e corrigido pela cópia independente das duas ligações, incluindo as molas locais. O teste também verifica que editar uma réplica não altera outra nem o original.
+
+Em 30/11/2026, o percurso continuou no pacote Windows 0.3.0 da revisão corrigida `8d7b9fd`, gerado pela [execução de empacotamento](https://github.com/doferreiraeng-maker/k-struct/actions/runs/46316027960). A partir do checkpoint manual do pórtico A, a replicação preservou as 33 barras articuladas. Foram lançados os dois beirais, as seis diagonais articuladas e os dois painéis de carga na própria interface. O modelo final contém 36 nós, 50 barras, 39 barras articuladas, seis bases engastadas e 11 conexões internas. Foi salvo, reaberto e resolvido pelo OOFEM 3.0 integrado, com equilíbrio global verificado. A consulta nativa da barra B17 em x = 6 m mostrou My = −9,0406 kN·m. A saída original baixada pela interface, interpretada pelo parser de produção com o projeto reconstruído, confirmou UZ de N23 = −0,00055821486 m, My = −9.040,6 N·m e ΣRz = +96.000 N. N23 está em (6, 4, 6) m e corresponde a F2T2; B17 corresponde ao banzo F2BC do arquivo distribuído. Os resultados coincidem com a análise do exemplo, apesar dos IDs distintos. As [capturas do painel e da consulta](../examples/README.md#conferências-antes-da-análise) registram a execução nativa.
+
+O arquivo distribuído `galpao-trelica-12x8.kstruct.json` também foi aberto e analisado pela interface nativa no mesmo pacote, com equilíbrio global verificado. A suíte completa executada com OOFEM real passou em 441 testes, sem testes ignorados. TypeScript, build e os dois cenários de interface de transformação também passaram, incluindo rotação, cópia, persistência e preservação das ligações. A conferência adicional da saída exportada pelo desktop passou nos três valores acima.
+
+Para reproduzir as verificações executáveis disponíveis:
+
+```sh
+npm run check
+npm run build
+```
+
+Para uma variante de cobertura inclinada, consulte no roteiro a conversão entre pressão por área projetada e carga distribuída vertical por comprimento real; o painel da KS-47 permanece restrito a retângulos horizontais.
+
 ## KS-48 — Cortes da estrutura
 
 OOFEM 3.0, revisão `214b161`. Os ensaios em `tests/section-cuts.test.ts` usam a saída do processo nativo. Forças e momentos abaixo atuam sobre o lado negativo do plano. A referência independente soma as ações do corpo livre. As grandezas internas do aplicativo estão em N e m.

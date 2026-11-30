@@ -428,6 +428,12 @@ export function planTransform(
         end,
         sectionId: m.sectionId,
         roll,
+        ...(m.connectionI
+          ? { connectionI: structuredClone(m.connectionI) }
+          : {}),
+        ...(m.connectionJ
+          ? { connectionJ: structuredClone(m.connectionJ) }
+          : {}),
         ...(offsets ? { offsets } : {}),
         ...(m.stiffness ? { stiffness: { ...m.stiffness } } : {}),
       });

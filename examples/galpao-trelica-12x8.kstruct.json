@@ -1,0 +1,2714 @@
+{
+  "format": "kstruct",
+  "schemaVersion": 32,
+  "id": "ks52-galpao-12x8",
+  "name": "Galpão didático · 12 × 8 m",
+  "units": "N-m-kg-s",
+  "nodes": [
+    {
+      "id": "F1T0",
+      "name": "F1 · nó superior 0",
+      "x": 0,
+      "y": 0,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1T1",
+      "name": "F1 · nó superior 1",
+      "x": 3,
+      "y": 0,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1T2",
+      "name": "F1 · nó superior 2",
+      "x": 6,
+      "y": 0,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1T3",
+      "name": "F1 · nó superior 3",
+      "x": 9,
+      "y": 0,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1T4",
+      "name": "F1 · nó superior 4",
+      "x": 12,
+      "y": 0,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1B0",
+      "name": "F1 · nó inferior 0",
+      "x": 0,
+      "y": 0,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1B1",
+      "name": "F1 · nó inferior 1",
+      "x": 3,
+      "y": 0,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1B2",
+      "name": "F1 · nó inferior 2",
+      "x": 6,
+      "y": 0,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1B3",
+      "name": "F1 · nó inferior 3",
+      "x": 9,
+      "y": 0,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1B4",
+      "name": "F1 · nó inferior 4",
+      "x": 12,
+      "y": 0,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F1L0",
+      "name": "F1 · base esquerda",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "restraints": {
+        "ux": true,
+        "uz": true,
+        "ry": true,
+        "uy": true,
+        "rx": true,
+        "rz": true
+      }
+    },
+    {
+      "id": "F1R0",
+      "name": "F1 · base direita",
+      "x": 12,
+      "y": 0,
+      "z": 0,
+      "restraints": {
+        "ux": true,
+        "uz": true,
+        "ry": true,
+        "uy": true,
+        "rx": true,
+        "rz": true
+      }
+    },
+    {
+      "id": "F2T0",
+      "name": "F2 · nó superior 0",
+      "x": 0,
+      "y": 4,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2T1",
+      "name": "F2 · nó superior 1",
+      "x": 3,
+      "y": 4,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2T2",
+      "name": "F2 · nó superior 2",
+      "x": 6,
+      "y": 4,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2T3",
+      "name": "F2 · nó superior 3",
+      "x": 9,
+      "y": 4,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2T4",
+      "name": "F2 · nó superior 4",
+      "x": 12,
+      "y": 4,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2B0",
+      "name": "F2 · nó inferior 0",
+      "x": 0,
+      "y": 4,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2B1",
+      "name": "F2 · nó inferior 1",
+      "x": 3,
+      "y": 4,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2B2",
+      "name": "F2 · nó inferior 2",
+      "x": 6,
+      "y": 4,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2B3",
+      "name": "F2 · nó inferior 3",
+      "x": 9,
+      "y": 4,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2B4",
+      "name": "F2 · nó inferior 4",
+      "x": 12,
+      "y": 4,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F2L0",
+      "name": "F2 · base esquerda",
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "restraints": {
+        "ux": true,
+        "uz": true,
+        "ry": true,
+        "uy": true,
+        "rx": true,
+        "rz": true
+      }
+    },
+    {
+      "id": "F2R0",
+      "name": "F2 · base direita",
+      "x": 12,
+      "y": 4,
+      "z": 0,
+      "restraints": {
+        "ux": true,
+        "uz": true,
+        "ry": true,
+        "uy": true,
+        "rx": true,
+        "rz": true
+      }
+    },
+    {
+      "id": "F3T0",
+      "name": "F3 · nó superior 0",
+      "x": 0,
+      "y": 8,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3T1",
+      "name": "F3 · nó superior 1",
+      "x": 3,
+      "y": 8,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3T2",
+      "name": "F3 · nó superior 2",
+      "x": 6,
+      "y": 8,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3T3",
+      "name": "F3 · nó superior 3",
+      "x": 9,
+      "y": 8,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3T4",
+      "name": "F3 · nó superior 4",
+      "x": 12,
+      "y": 8,
+      "z": 6,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3B0",
+      "name": "F3 · nó inferior 0",
+      "x": 0,
+      "y": 8,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3B1",
+      "name": "F3 · nó inferior 1",
+      "x": 3,
+      "y": 8,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3B2",
+      "name": "F3 · nó inferior 2",
+      "x": 6,
+      "y": 8,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3B3",
+      "name": "F3 · nó inferior 3",
+      "x": 9,
+      "y": 8,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3B4",
+      "name": "F3 · nó inferior 4",
+      "x": 12,
+      "y": 8,
+      "z": 4.5,
+      "restraints": {
+        "ux": false,
+        "uz": false,
+        "ry": false,
+        "uy": false,
+        "rx": false,
+        "rz": false
+      }
+    },
+    {
+      "id": "F3L0",
+      "name": "F3 · base esquerda",
+      "x": 0,
+      "y": 8,
+      "z": 0,
+      "restraints": {
+        "ux": true,
+        "uz": true,
+        "ry": true,
+        "uy": true,
+        "rx": true,
+        "rz": true
+      }
+    },
+    {
+      "id": "F3R0",
+      "name": "F3 · base direita",
+      "x": 12,
+      "y": 8,
+      "z": 0,
+      "restraints": {
+        "ux": true,
+        "uz": true,
+        "ry": true,
+        "uy": true,
+        "rx": true,
+        "rz": true
+      }
+    }
+  ],
+  "members": [
+    {
+      "id": "F1PIL",
+      "name": "Pilar esquerdo 1",
+      "start": "F1L0",
+      "end": "F1T0",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F1PIR",
+      "name": "Pilar direito 1",
+      "start": "F1R0",
+      "end": "F1T4",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F1BC",
+      "name": "Banzo superior contínuo 1",
+      "start": "F1T0",
+      "end": "F1T4",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F1BI0",
+      "name": "Banzo inferior 1 · trecho 1",
+      "start": "F1B0",
+      "end": "F1B1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1BI1",
+      "name": "Banzo inferior 1 · trecho 2",
+      "start": "F1B1",
+      "end": "F1B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1BI2",
+      "name": "Banzo inferior 1 · trecho 3",
+      "start": "F1B2",
+      "end": "F1B3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1BI3",
+      "name": "Banzo inferior 1 · trecho 4",
+      "start": "F1B3",
+      "end": "F1B4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1M1",
+      "name": "Montante 1 · 3 m",
+      "start": "F1T1",
+      "end": "F1B1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1M2",
+      "name": "Montante 1 · 6 m",
+      "start": "F1T2",
+      "end": "F1B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1M3",
+      "name": "Montante 1 · 9 m",
+      "start": "F1T3",
+      "end": "F1B3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1D0",
+      "name": "Diagonal 1 · painel 1",
+      "start": "F1B0",
+      "end": "F1T1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1D1",
+      "name": "Diagonal 1 · painel 2",
+      "start": "F1T1",
+      "end": "F1B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1D2",
+      "name": "Diagonal 1 · painel 3",
+      "start": "F1B2",
+      "end": "F1T3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F1D3",
+      "name": "Diagonal 1 · painel 4",
+      "start": "F1T3",
+      "end": "F1B4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2PIL",
+      "name": "Pilar esquerdo 2",
+      "start": "F2L0",
+      "end": "F2T0",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F2PIR",
+      "name": "Pilar direito 2",
+      "start": "F2R0",
+      "end": "F2T4",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F2BC",
+      "name": "Banzo superior contínuo 2",
+      "start": "F2T0",
+      "end": "F2T4",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F2BI0",
+      "name": "Banzo inferior 2 · trecho 1",
+      "start": "F2B0",
+      "end": "F2B1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2BI1",
+      "name": "Banzo inferior 2 · trecho 2",
+      "start": "F2B1",
+      "end": "F2B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2BI2",
+      "name": "Banzo inferior 2 · trecho 3",
+      "start": "F2B2",
+      "end": "F2B3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2BI3",
+      "name": "Banzo inferior 2 · trecho 4",
+      "start": "F2B3",
+      "end": "F2B4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2M1",
+      "name": "Montante 2 · 3 m",
+      "start": "F2T1",
+      "end": "F2B1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2M2",
+      "name": "Montante 2 · 6 m",
+      "start": "F2T2",
+      "end": "F2B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2M3",
+      "name": "Montante 2 · 9 m",
+      "start": "F2T3",
+      "end": "F2B3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2D0",
+      "name": "Diagonal 2 · painel 1",
+      "start": "F2B0",
+      "end": "F2T1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2D1",
+      "name": "Diagonal 2 · painel 2",
+      "start": "F2T1",
+      "end": "F2B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2D2",
+      "name": "Diagonal 2 · painel 3",
+      "start": "F2B2",
+      "end": "F2T3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F2D3",
+      "name": "Diagonal 2 · painel 4",
+      "start": "F2T3",
+      "end": "F2B4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3PIL",
+      "name": "Pilar esquerdo 3",
+      "start": "F3L0",
+      "end": "F3T0",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F3PIR",
+      "name": "Pilar direito 3",
+      "start": "F3R0",
+      "end": "F3T4",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F3BC",
+      "name": "Banzo superior contínuo 3",
+      "start": "F3T0",
+      "end": "F3T4",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "F3BI0",
+      "name": "Banzo inferior 3 · trecho 1",
+      "start": "F3B0",
+      "end": "F3B1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3BI1",
+      "name": "Banzo inferior 3 · trecho 2",
+      "start": "F3B1",
+      "end": "F3B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3BI2",
+      "name": "Banzo inferior 3 · trecho 3",
+      "start": "F3B2",
+      "end": "F3B3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3BI3",
+      "name": "Banzo inferior 3 · trecho 4",
+      "start": "F3B3",
+      "end": "F3B4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3M1",
+      "name": "Montante 3 · 3 m",
+      "start": "F3T1",
+      "end": "F3B1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3M2",
+      "name": "Montante 3 · 6 m",
+      "start": "F3T2",
+      "end": "F3B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3M3",
+      "name": "Montante 3 · 9 m",
+      "start": "F3T3",
+      "end": "F3B3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3D0",
+      "name": "Diagonal 3 · painel 1",
+      "start": "F3B0",
+      "end": "F3T1",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3D1",
+      "name": "Diagonal 3 · painel 2",
+      "start": "F3T1",
+      "end": "F3B2",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3D2",
+      "name": "Diagonal 3 · painel 3",
+      "start": "F3B2",
+      "end": "F3T3",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "F3D3",
+      "name": "Diagonal 3 · painel 4",
+      "start": "F3T3",
+      "end": "F3B4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "EAVE-L",
+      "name": "Beiral esquerdo",
+      "start": "F1T0",
+      "end": "F3T0",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "EAVE-R",
+      "name": "Beiral direito",
+      "start": "F1T4",
+      "end": "F3T4",
+      "sectionId": "portal",
+      "roll": 0
+    },
+    {
+      "id": "BR-TOP-1",
+      "name": "Contraventamento de cobertura 1",
+      "start": "F1T0",
+      "end": "F2T4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "BR-SIDE-E-1",
+      "name": "Contraventamento lateral E · vão 1",
+      "start": "F1L0",
+      "end": "F2T0",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "BR-SIDE-D-1",
+      "name": "Contraventamento lateral D · vão 1",
+      "start": "F1R0",
+      "end": "F2T4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "BR-TOP-2",
+      "name": "Contraventamento de cobertura 2",
+      "start": "F2T0",
+      "end": "F3T4",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "BR-SIDE-E-2",
+      "name": "Contraventamento lateral E · vão 2",
+      "start": "F2T0",
+      "end": "F3L0",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    },
+    {
+      "id": "BR-SIDE-D-2",
+      "name": "Contraventamento lateral D · vão 2",
+      "start": "F2T4",
+      "end": "F3R0",
+      "sectionId": "truss",
+      "roll": 0,
+      "connectionI": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      },
+      "connectionJ": {
+        "ux": {
+          "kind": "rigid"
+        },
+        "uy": {
+          "kind": "rigid"
+        },
+        "uz": {
+          "kind": "rigid"
+        },
+        "rx": {
+          "kind": "rigid"
+        },
+        "ry": {
+          "kind": "free"
+        },
+        "rz": {
+          "kind": "free"
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "aco",
+      "name": "Aço estrutural · exemplo didático",
+      "E": 200000000000,
+      "nu": 0.3,
+      "density": 7850,
+      "alpha": 0.000012
+    }
+  ],
+  "sections": [
+    {
+      "shape": "rectangle",
+      "width": 0.3,
+      "height": 0.45,
+      "id": "portal",
+      "name": "Pórtico e banzo superior · 30 × 45 cm",
+      "materialId": "aco"
+    },
+    {
+      "shape": "rectangle",
+      "width": 0.08,
+      "height": 0.08,
+      "id": "truss",
+      "name": "Barras articuladas · 8 × 8 cm",
+      "materialId": "aco"
+    }
+  ],
+  "loadPatterns": [
+    {
+      "id": "G",
+      "name": "G · carga vertical de cobertura",
+      "nodal": [],
+      "uniform": [],
+      "pressure": [],
+      "selfWeight": {
+        "enabled": false,
+        "direction": "-Z",
+        "gravity": 9.80665,
+        "multiplier": 1
+      },
+      "tributaryLoads": [
+        {
+          "panelId": "PC1",
+          "axis": "Z",
+          "pressure": -1000
+        },
+        {
+          "panelId": "PC2",
+          "axis": "Z",
+          "pressure": -1000
+        }
+      ]
+    }
+  ],
+  "analysisCases": [
+    {
+      "id": "EL",
+      "name": "EL · carga vertical isolada",
+      "type": "linear-static",
+      "factors": [
+        {
+          "patternId": "G",
+          "factor": 1
+        }
+      ]
+    }
+  ],
+  "mesh": {
+    "segmentsPerMember": 8
+  },
+  "mode": "spatial",
+  "guides": {
+    "x": [
+      {
+        "id": "X1",
+        "name": "1",
+        "position": 0
+      },
+      {
+        "id": "X2",
+        "name": "2",
+        "position": 3
+      },
+      {
+        "id": "X3",
+        "name": "3",
+        "position": 6
+      },
+      {
+        "id": "X4",
+        "name": "4",
+        "position": 9
+      },
+      {
+        "id": "X5",
+        "name": "5",
+        "position": 12
+      }
+    ],
+    "y": [
+      {
+        "id": "Y1",
+        "name": "A",
+        "position": 0
+      },
+      {
+        "id": "Y2",
+        "name": "B",
+        "position": 4
+      },
+      {
+        "id": "Y3",
+        "name": "C",
+        "position": 8
+      }
+    ],
+    "z": [
+      {
+        "id": "Z1",
+        "name": "Base",
+        "position": 0
+      },
+      {
+        "id": "Z2",
+        "name": "Banzo inferior",
+        "position": 4.5
+      },
+      {
+        "id": "Z3",
+        "name": "Cobertura",
+        "position": 6
+      }
+    ]
+  },
+  "resultCombinations": [],
+  "resultEnvelopes": [],
+  "slabs": [],
+  "selectionGroups": [],
+  "meshConnections": [
+    {
+      "memberId": "F1BC",
+      "nodeId": "F1T1"
+    },
+    {
+      "memberId": "F1BC",
+      "nodeId": "F1T2"
+    },
+    {
+      "memberId": "F1BC",
+      "nodeId": "F1T3"
+    },
+    {
+      "memberId": "F2BC",
+      "nodeId": "F2T1"
+    },
+    {
+      "memberId": "F2BC",
+      "nodeId": "F2T2"
+    },
+    {
+      "memberId": "F2BC",
+      "nodeId": "F2T3"
+    },
+    {
+      "memberId": "F3BC",
+      "nodeId": "F3T1"
+    },
+    {
+      "memberId": "F3BC",
+      "nodeId": "F3T2"
+    },
+    {
+      "memberId": "F3BC",
+      "nodeId": "F3T3"
+    },
+    {
+      "memberId": "EAVE-L",
+      "nodeId": "F2T0"
+    },
+    {
+      "memberId": "EAVE-R",
+      "nodeId": "F2T4"
+    }
+  ],
+  "loadPanels": [
+    {
+      "id": "PC1",
+      "name": "PC1 · pórticos A–B",
+      "a": "F1T0",
+      "b": "F1T4",
+      "d": "F2T0",
+      "distribution": "twoWay"
+    },
+    {
+      "id": "PC2",
+      "name": "PC2 · pórticos B–C",
+      "a": "F2T0",
+      "b": "F2T4",
+      "d": "F3T0",
+      "distribution": "twoWay"
+    }
+  ]
+}
