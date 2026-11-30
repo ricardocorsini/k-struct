@@ -91,3 +91,10 @@ jobs:
           OOFEM_BIN: ${{ github.workspace }}/.oofem-dist/build/bin/oofem
           KSTRUCT_RESOURCE_DIR: ${{ github.workspace }}/src-tauri/resources
         run: cargo test --locked --manifest-path crates/solver-runner/Cargo.toml -- --ignored
+      - name: Build local automation
+        run: npm run automation:build
+      - name: CLI and API with real OOFEM
+        env:
+          OOFEM_BIN: ${{ github.workspace }}/.oofem-dist/build/bin/oofem
+          KSTRUCT_AUTOMATION_RUNNER: ${{ github.workspace }}/dist-automation/kstruct-runner
+        run: npm test -- tests/automation.test.ts

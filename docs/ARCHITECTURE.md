@@ -1,5 +1,11 @@
 # Arquitetura
 
+## Automação local (KS-75)
+
+`src/automation/api.ts` reutiliza o caminho de leitura/migração, validação e adaptação do desktop. O executável `kstruct-runner` é um transporte JSON v1 fino sobre a mesma biblioteca Rust de resolução do motor e execução isolada. A CLI `src/automation/cli.ts` separa stdout de dados e stderr de erros. O comando de build gera biblioteca e CLI ESM e copia o runner para `dist-automation`.
+
+As tabelas e o CSV foram extraídos sem mudar o comportamento de `components/Results.tsx` para `solver/resultTables.ts`, compartilhado pela interface e API. Os valores brutos permanecem em SI; tabelas/CSV usam as unidades declaradas de exibição. [Contrato, instalação e validação](AUTOMATION.md).
+
 ## Fluxo
 
 `Projeto editável → validação → malha de análise → entrada OOFEM → processo nativo → saída normalizada → tabelas e diagramas`

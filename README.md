@@ -59,6 +59,8 @@ A compilação dos pacotes prepara o OOFEM a partir do commit fixado da versão 
 
 ## Primeiro uso
 
+Para validar e analisar projetos sem abrir a interface, consulte a [CLI e API local v1](docs/AUTOMATION.md), com comandos e exemplo Python que varia a seção.
+
 Para explorar os envelopes de esforços, baixe o [projeto de exemplo do pórtico em L](examples/portico-em-l-envelopes.kstruct.json) e siga o [roteiro de análise e conferência](examples/README.md).
 
 1. Abra **Viga de referência**. Ela contém 6 m de vão, seção 15 × 20 cm, E = 200 GPa e carga de −10 kN/m em Z.

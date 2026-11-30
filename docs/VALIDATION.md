@@ -1,5 +1,11 @@
 # Validação inicial
 
+## KS-75 · CLI/API local
+
+A [automação v1](AUTOMATION.md) usa leitura/migração, montagem da entrada, interpretação da saída e tabelas/CSV compartilhados com o desktop. O transporte nativo reutiliza o mesmo runner Rust com diretórios independentes, prazo e cancelamento. O ensaio ponta a ponta compara API, CLI e saída original capturada na interface nativa Windows do mesmo arquivo de viga. Reações, deslocamentos e todas as estações de esforço coincidiram: +30 kN por apoio, +45 kN·m e UZ central = −8,4375 mm.
+
+O cliente Python executou cópias de altura 0,20 e 0,40 m, com UZ central −8,4375 e −1,0546875 mm. A razão foi 0,125 e o arquivo original foi preservado byte a byte. Os testes da API cobrem revisão, unidades, caso/projeto/motor inválidos, prazo, cancelamento antes e durante análise e duas execuções simultâneas com cargas distintas. O CSV da CLI/API coincidiu com o gerador usado na interface. A suíte completa passou em 441 testes com OOFEM real e runner configurados, sem ignorados. TypeScript e build passaram. Os cinco testes nativos do runner passaram em duas execuções: três testes comuns e os dois que exigem motor real/pacote integrado.
+
 Os testes do domínio e do parser são executados por `npm run check`. Os testes de integração numérica só são executados quando `OOFEM_BIN` está definido. A ausência do binário produz testes explicitamente ignorados.
 
 ## Benchmarks analíticos
