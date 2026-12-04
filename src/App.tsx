@@ -1,3 +1,7 @@
+import ModalAnalysisDialog from "./components/ModalAnalysisDialog";
+import { parseModalOutput, type ModalResult } from "./solver/modalResult";
+import { applyModalDamping } from "./solver/modalDamping";
+import type { ModalInput } from "./solver/oofem";
 import { SectionCutsDialog } from "./components/SectionCutsDialog";
 import { LoadPanelDialog, newLoadPanel } from "./components/LoadPanelDialog";
 import {
@@ -63,6 +67,8 @@ import {
   parseProject,
   removeSelection,
   serializeProject,
+  sameAnalysisModel,
+  sameUndampedProject,
   uid,
   type Project,
   type LoadPanel,
@@ -146,6 +152,7 @@ import RunHistory from "./components/RunHistory";
 import LoadDefinitions, {
   type LoadDefinitionsPage,
 } from "./components/LoadDefinitions";
+import MassSourcesDialog from "./components/MassSourcesDialog";
 import { version } from "../package.json";
 import {
   prepareMemberDiagram,
@@ -164,6 +171,7 @@ import {
 } from "./solver/oofem";
 import {
   analyze,
+  executeDeck,
   cancelAnalysis,
   desktop,
   exportFile,
@@ -184,6 +192,9 @@ const initialPlanes = (levelId = ""): Record<PlanePanel, PlaneChoice> => ({
 const initial = () => {
   try {
     const cached =
+      localStorage.getItem("kstruct.draft.v35") ??
+      localStorage.getItem("kstruct.draft.v34") ??
+      localStorage.getItem("kstruct.draft.v33") ??
       localStorage.getItem("kstruct.draft.v32") ??
       localStorage.getItem("kstruct.draft.v31") ??
       localStorage.getItem("kstruct.draft.v30") ??
@@ -222,13 +233,6 @@ const initial = () => {
   }
   return createProject();
 };
-function sameAnalysisModel(a: Project, b: Project) {
-  return (
-    !!(a.sectionCuts || b.sectionCuts) &&
-    JSON.stringify({ ...a, sectionCuts: undefined }) ===
-      JSON.stringify({ ...b, sectionCuts: undefined })
-  );
-}
 export default function App() {
   const { units } = useUnits();
   const [showCuts, setShowCuts] = useState(false);
@@ -340,6 +344,11 @@ export default function App() {
     () => new Map(),
   );
   const modelRevision = useRef(0);
+  const modalRevision = useRef(0);
+  const [modalResult, setModalResult] = useState<ModalResult | null>(null);
+  const [modalMessage, setModalMessage] = useState("");
+  const [showModalAnalysis, setShowModalAnalysis] = useState(false);
+  const [runningModal, setRunningModal] = useState(false);
   const [activeRun, setActiveRun] = useState<{
     id: string | null;
     ready: boolean;
@@ -594,6 +603,7 @@ export default function App() {
   const [loadEditor, setLoadEditor] = useState<LoadDefinitionsPage | null>(
     null,
   );
+  const [showMassSources, setShowMassSources] = useState(false);
   const [confirmation, setConfirmation] = useState<{
     label: string;
     action: () => void;
@@ -605,7 +615,7 @@ export default function App() {
     dirty = serialized !== saved;
   useEffect(() => {
     try {
-      localStorage.setItem("kstruct.draft.v32", serialized);
+      localStorage.setItem("kstruct.draft.v35", serialized);
     } catch {
       setMessage(
         "Não foi possível guardar o rascunho automático. Salve o projeto em arquivo.",
@@ -630,6 +640,11 @@ export default function App() {
       "Modelo em edição. Analise a revisão atual para obter resultados.",
     );
   }, []);
+  const invalidateModal = useCallback(() => {
+    modalRevision.current++;
+    setModalResult(null);
+    setModalMessage("");
+  }, []);
   const edit = useCallback(
     (fn: (p: Project) => void) => {
       try {
@@ -644,9 +659,11 @@ export default function App() {
         if (errors.length) throw new Error(errors.join("\n"));
         if (serializeProject(next) !== serializeProject(current.current)) {
           const preserve = sameAnalysisModel(current.current, next);
+          const preserveModes = sameUndampedProject(current.current, next);
           current.current = next;
           dispatch({ type: "change", project: next });
           if (!preserve) invalidateResults();
+          if (!preserveModes) invalidateModal();
         }
         return null;
       } catch (e) {
@@ -655,7 +672,7 @@ export default function App() {
         return error;
       }
     },
-    [invalidateResults],
+    [invalidateResults, invalidateModal],
   );
   const selectResult = (value: string) => {
     const selectedEnvelope = p.resultEnvelopes.find(
@@ -804,6 +821,7 @@ export default function App() {
     invalidateResults();
     current.current = project;
     dispatch({ type: "reset", project });
+    invalidateModal();
     setLaunchDialog(null);
     setMemberLoadDraft(null);
     setLaunchSection("");
@@ -884,14 +902,18 @@ export default function App() {
       return;
     }
     if (!history.past.length) return;
-    if (!sameAnalysisModel(p, history.past.at(-1)!)) invalidateResults();
+    const previous = history.past.at(-1)!;
+    if (!sameAnalysisModel(p, previous)) invalidateResults();
+    if (!sameUndampedProject(p, previous)) invalidateModal();
     dispatch({ type: "undo" });
     setSelection([]);
     clearPlacement();
   };
   const redo = () => {
     if (!history.future.length) return;
-    if (!sameAnalysisModel(p, history.future[0])) invalidateResults();
+    const next = history.future[0];
+    if (!sameAnalysisModel(p, next)) invalidateResults();
+    if (!sameUndampedProject(p, next)) invalidateModal();
     dispatch({ type: "redo" });
     setSelection([]);
     clearPlacement();
@@ -900,6 +922,8 @@ export default function App() {
     const key = (e: KeyboardEvent) => {
       if (
         showCuts ||
+        showModalAnalysis ||
+        showMassSources ||
         loadEditor ||
         memberLoadDraft ||
         launchDialog === "materials" ||
@@ -1141,6 +1165,65 @@ ${execution.historyError}`
       if (executionLogReceived)
         saveDiagnosticContext(id, snapshot, diagnostics);
       return { status: "failed" as const, message: failure + historyNotice };
+    }
+  };
+
+  const runModal = async (input: ModalInput) => {
+    if (runLock.current) return;
+    const revision = modalRevision.current;
+    const lock = { stop: false };
+    const runId = uid();
+    runLock.current = lock;
+    setRunningModal(true);
+    setActiveRun({ id: runId, ready: false, cancelling: false });
+    setModalMessage("Calculando modos no OOFEM…");
+    setModalResult(null);
+    try {
+      const execution = await executeDeck(
+        input.deck,
+        {
+          runId,
+          projectName: input.project.name,
+          caseName: input.modalCase.name,
+        },
+        executable,
+        () => {
+          setActiveRun((active) =>
+            active?.id === runId ? { ...active, ready: true } : active,
+          );
+        },
+      );
+      setLastLog(execution.log);
+      if (revision !== modalRevision.current) {
+        setModalMessage(
+          "Resultado modal descartado. O modelo ou a fonte de massa mudou durante a execução.",
+        );
+      } else if (lock.stop || execution.log.summary.status === "cancelled") {
+        setModalMessage("Análise modal cancelada.");
+      } else if (
+        execution.log.summary.status !== "completed" ||
+        execution.output === null
+      ) {
+        setModalMessage(
+          `Falha do OOFEM na análise modal. ${execution.log.summary.message} Confira a estabilidade e a massa do modelo no histórico.`,
+        );
+      } else {
+        setModalResult(
+          parseModalOutput(
+            execution.output,
+            execution.log.stdout,
+            input,
+            revision,
+          ),
+        );
+        setModalMessage("Análise modal concluída.");
+      }
+    } catch (error) {
+      setModalMessage(error instanceof Error ? error.message : String(error));
+    } finally {
+      setActiveRun(null);
+      setRunningModal(false);
+      runLock.current = null;
     }
   };
 
@@ -1717,6 +1800,22 @@ Equilíbrio global verificado. ${outcome.result.panels ? "Consulte os deslocamen
               <button className="tool-button" onClick={() => setShowCuts(true)}>
                 <Scissors size={21} />
                 <span>Cortes da estrutura</span>
+              </button>
+            </div>
+            <div className="ribbon-group">
+              <button
+                className="tool-button"
+                onClick={() => setShowMassSources(true)}
+              >
+                <Layers3 size={21} />
+                <span>Fontes de massa</span>
+              </button>
+              <button
+                className="tool-button"
+                onClick={() => setShowModalAnalysis(true)}
+              >
+                <ScanSearch size={21} />
+                <span>Análise modal</span>
               </button>
             </div>
             <div className="ribbon-group">
@@ -2786,6 +2885,63 @@ Equilíbrio global verificado. ${outcome.result.panels ? "Consulte os deslocamen
             setDisplay("model");
             setMessage("Definições de carga aplicadas.");
             return null;
+          }}
+        />
+      )}
+      {showModalAnalysis && (
+        <ModalAnalysisDialog
+          project={p}
+          result={modalResult}
+          message={modalMessage}
+          running={running}
+          readyToCancel={
+            runningModal && !!activeRun?.ready && !activeRun.cancelling
+          }
+          onClose={() => setShowModalAnalysis(false)}
+          onRun={(input) => void runModal(input)}
+          onApplyDamping={(modalCase) => {
+            if (!modalResult || modalResult.revision !== modalRevision.current)
+              return "Calcule os modos para a revisão atual do projeto.";
+            try {
+              const damping = applyModalDamping(modalResult, modalCase);
+              setModalResult({ ...modalResult, damping });
+              return null;
+            } catch (error) {
+              return error instanceof Error ? error.message : String(error);
+            }
+          }}
+          onCancel={() => void cancel()}
+          onSave={(draft) =>
+            edit((project) => {
+              const cases = (project.modalCases ??= []);
+              const index = cases.findIndex(({ id }) => id === draft.id);
+              if (index < 0) cases.push(draft);
+              else cases[index] = draft;
+            })
+          }
+          onRemove={(id) =>
+            edit((project) => {
+              project.modalCases = project.modalCases?.filter(
+                (item) => item.id !== id,
+              );
+            })
+          }
+        />
+      )}
+      {showMassSources && (
+        <MassSourcesDialog
+          project={p}
+          onClose={() => setShowMassSources(false)}
+          onApply={(sources) => {
+            const used = p.modalCases?.find(
+              (item) =>
+                !sources.some((source) => source.id === item.massSourceId),
+            );
+            if (used)
+              return `A fonte ainda é usada em ${used.name}. Troque a fonte ou exclua o caso modal antes de removê-la.`;
+            return edit((project) => {
+              project.massSources = sources;
+            });
           }}
         />
       )}

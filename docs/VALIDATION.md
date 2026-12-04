@@ -20,6 +20,20 @@ O caso vertical detectou a necessidade de transformação explícita das cargas 
 
 Os cinco benchmarks também passaram contra a tag exata 3.0 no [primeiro workflow numérico](https://github.com/ricardocorsini/k-struct/actions/runs/44565642421). A mesma execução confirmou o `cargo check` do aplicativo no Windows. A verificação atual é sempre a CI do commit em uso.
 
+## KS-56 — Amortecimento modal
+
+Calibre ζ = 5% em ω = 4 e 16 rad/s ou em f = 0,6366197723675814 e 2,5464790894703255 Hz. A solução de referência dá α = 0,32 s⁻¹ e β = 0,005 s. Para ω = 8 rad/s, as parcelas são 0,02 de cada termo e ζ = 4%. A suíte compara os valores e a reentrada em Hz com tolerância absoluta de 10⁻¹³. Também confere pontos invertidos, frequências não positivas, separação relativa de 10⁻¹⁰, percentuais negativos, extrapolação negativa e falta de ζ para um modo solicitado.
+
+O oscilador tem massa de 1.000 kg, mola de 64.000 N/m, deslocamento inicial de 0,01 m, velocidade inicial nula e aceleração inicial de −0,64 m/s². O OOFEM 3.0 fixado em `214b161ed3acb471f2d0104b004c37fd73bafaa2` retorna ω = 8 rad/s no caso modal. Para a verificação de decaimento, o teste reaproveita sua malha, massa e rigidez em uma entrada `NonLinearDynamic` com Newmark de aceleração média e passo de 0,002 s por 900 passos. Os campos `eta` e `delta` recebem α e β. Para ζ informado por modo no oscilador de um GDL, usa-se C/M = 2ζω, com `delta` nulo.
+
+| Definição | ζ | 1º pico (s / mm) | 2º pico (s / mm) | ln(u₁/u₂) OOFEM | Referência |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Rayleigh | 4% | 0,788 / 7,772609 | 1,574 / 6,044432 | 0,251468 | 0,251529 |
+| Por modo | 12% | 0,792 / 4,677773 | 1,584 / 2,189192 | 0,759290 | 0,759470 |
+| Por modo | 0% | 0,786 / 9,995000 | 1,572 / 9,994948 | 0,000005 | 0 |
+
+A referência independente usa o período amortecido 2π/(ω√(1−ζ²)) e o decremento logarítmico 2πζ/√(1−ζ²). O teste admite até um passo no intervalo entre os picos, 2 × 10⁻⁴ no decremento e 7 × 10⁻⁶ m na amplitude do primeiro pico amostrado. O navegador confere coeficientes e faixa, alternância entre Rayleigh e modo direto, aplicação vinculada à revisão, aviso após edição, salvamento e reabertura. Com `OOFEM_BIN`, o cenário de navegador usa os modos retornados pelo motor real.
+
 ## Preferências de unidades (KS-05)
 
 Os testes de `units.test.ts` verificam ida e volta de cada grandeza, leitura com ponto ou vírgula, preferências inválidas e preservação exata de entradas sem mudança. A viga de referência conserva 6 m ao apresentar 600 cm ou 6000 mm e 200 GPa ao apresentar 200000 MPa. A reação de 30000 N corresponde a 30 kN; a flecha de −0,0084375 m corresponde a −8,4375 mm.
@@ -799,3 +813,32 @@ OOFEM 3.0, revisão `214b161`. Os ensaios em `tests/section-cuts.test.ts` usam a
 A consulta bloqueia o total em coincidências físicas, em decomposições indeterminadas ou com parcela elementar ausente. Os testes cobrem a reabertura do corte salvo, reavaliação da geometria, tolerância em arestas internas, ponto tangente e corte vazio. O teste de interface usa uma saída de viga capturada do OOFEM.
 
 A recuperação de cortante por equilíbrio do tensor fletor também pode ser consultada no [código do DKT do OOFEM 3.0](https://github.com/oofem/oofem/blob/214b161ed3acb471f2d0104b004c37fd73bafaa2/src/sm/Elements/Plates/dkt.C).
+
+## Fontes de massa (KS-53)
+
+Validação local em 29/11/2026: `npm run check` aprovou 282 testes e ignorou 161 dependentes do OOFEM; `npm run build` concluiu. A execução dedicada de `tests/e2e/mass-sources.spec.ts` concluiu com `2 passed` e código de saída 0 (duas fontes, salvar/reabrir e cancelamento). Foi necessário executar com acesso ao Chromium instalado no Windows, em porta isolada. O teste de materiais também passou isoladamente. A suíte geral anterior registrou falhas em 19 cenários existentes; a origem de todas essas falhas ainda não está determinada.
+
+- O exemplo numérico confere `ρ·A·L = 2.500·0,020·4 = 200 kg`, acrescenta 50 kg nodais e converte 981 N em 100 kg para `g = 9,81 m/s²`, totalizando 350 kg por direção translacional.
+- A massa de barras é distribuída por pavimento proporcionalmente ao comprimento em cada faixa de elevação; um teste compara a barra inteira e a mesma barra subdividida.
+- A massa de lajes usa a área física líquida e o nível associado. A massa de painéis espaciais usa a área do painel e a cota do centroide. Painéis de carga não possuem massa própria.
+- Componentes não convertidos aparecem como incompatibilidades. O inventário não muda padrões, casos nem resultados estáticos.
+- Execute `npm run check`, `npm run build` e, após mudanças de interface, `npm run test:e2e`. Registre os resultados do solver e os casos ignorados sem `OOFEM_BIN`.
+
+A suíte KS-53 também verifica fator fracionário, pavimentos sem massa, conversão da resultante de carga tributária (equivalente à carga distribuída às vigas), painel de carga sem contribuição própria, múltiplas fontes persistidas e preservação da revisão da análise estática ao editar apenas fontes.
+
+Ensaio OOFEM 3.0 executado em 29/11: a viga biapoiada de 6 m, sob −10 kN/m, manteve exatamente as mesmas reações e deslocamentos antes/depois do cadastro de uma fonte. A soma das reações verticais foi +60.000 N, conferida por equilíbrio. O ensaio condicional está em tests/massSources.test.ts; sua execução com OOFEM_BIN e a pasta lib do runtime no PATH aprovou os 8 testes da fonte de massa.
+
+## KS-54 — Análise modal
+
+O exemplo `tests/sm/eigen_beam2d.in` do OOFEM fixado rodou com o binário 3.0 antes de definir o exportador. As duas primeiras raízes foram 2.853,78785 s⁻² e 45.662,0130 s⁻². O caso mínimo com uma mola de 40.000 N/m e uma massa de 1.000 kg retornou λ = 40 s⁻², ω = 6,32455532 rad/s, f = 1,00658424 Hz, T = 0,99345883 s e UX normalizado = 1 no nó M1. A frequência com 4.000 kg foi metade da inicial. O apoio oblíquo com cossenos (0,6; 0,8) e massas X/Z de 1.000/2.000 kg devolveu λ = 24,3902439 s⁻². Com a massa em X zerada, devolveu 31,25 s⁻².
+
+O pórtico de cisalhamento usa dois pilares de 3 m em série, rotações e translações verticais contidas nos pavimentos, base fixa e massa horizontal de 1.000 kg em cada pavimento. A rigidez lateral de cada trecho é $12EI/L^3 = 40{.}000\ \mathrm{N/m}$. Cada pilar possui 0,30 kg de massa consistente, pequena frente à massa de pavimento. A idealização independente concentra a massa nos dois pavimentos, com `K/k = [[2, −1], [−1, 1]]`. Com o OOFEM, os valores são:
+
+| Modo | λ analítico (s⁻²) | λ OOFEM (s⁻²) | f OOFEM (Hz) | T OOFEM (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 15,27864045 | 15,2759408 | 0,62204831 | 1,60759218 |
+| 2 | 104,72135955 | 104,704863 | 1,62855923 | 0,61403969 |
+
+O teste confere cada autovalor e $\|K\phi - \lambda M\phi\|/(\lambda m\|\phi\|)$ nas duas translações horizontais, dentro de $5\times10^{-4}$. Também cobre os modos vizinhos 40 e 40,00004 s⁻², os eixos de flexão de Beam3d e a equivalência entre densidade e carga gravitacional uniforme convertida em massa. Entradas com massa singular, massa nula ou modo rígido recebem diagnóstico e saídas sem convergência ou com autovalor negativo são recusadas.
+
+A suíte de navegador percorre cadastro, execução, consulta da forma, salvamento, reabertura e cancelamento pelo canal IPC. Confere também a rejeição de uma resposta atrasada após quadruplicar a fonte de massa. Com `OOFEM_BIN`, os testes passam a entrada modal pelo OOFEM 3.0 real. [Exemplos de projeto](../examples/README.md#vibração-livre)
